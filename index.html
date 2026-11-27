@@ -1,1 +1,90 @@
-index.html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZMshop — Online Market</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f7fa;color:#211a2c}
+header{background:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+.logo{font-size:30px;font-weight:900;color:#35145c}
+.logo span{color:#8a5ac2}
+.search{flex:1;min-width:180px;max-width:550px;padding:13px 18px;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.cart{background:#35145c;color:white;padding:13px 20px;border-radius:12px;border:0;font-weight:bold}
+.hero{margin:25px 5%;padding:45px 35px;background:linear-gradient(120deg,#24103f,#59318a);border-radius:22px;color:white}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{font-size:17px;color:#eee}
+.hero button{margin-top:22px;padding:13px 25px;border:0;border-radius:10px;background:white;color:#35145c;font-weight:bold}
+main{padding:10px 5% 50px}
+h2{font-size:24px;margin:25px 0 18px;color:#2b1740}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.category{background:white;padding:17px 12px;border-radius:13px;border:1px solid #eee;font-size:14px;cursor:pointer;transition:.2s}
+.category:hover{border-color:#7143a1;transform:translateY(-2px)}
+.category b{display:block;font-size:23px;margin-bottom:9px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+.product{background:white;border-radius:15px;padding:15px;border:1px solid #eee}
+.product .pic{height:135px;background:#f1edf6;border-radius:12px;display:grid;place-items:center;font-size:55px}
+.product h3{font-size:16px;margin:13px 0 8px}
+.price{font-size:18px;font-weight:bold;color:#4b2472}
+.product button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:9px;background:#35145c;color:white;font-weight:bold;cursor:pointer}
+footer{background:#24103f;color:white;padding:30px 5%;margin-top:30px}
+footer p{margin-top:10px;color:#ddd}
+@media(max-width:600px){.hero{padding:30px 22px}.hero h1{font-size:27px}header{padding:14px 4%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ZM<span>shop</span></div>
+ <input class="search" id="search" placeholder="Mahsulot qidirish..." oninput="searchProducts()">
+ <button class="cart" onclick="showCart()">🛒 Savatcha (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+ <h1>ZMshop — xarid qilish oson!</h1>
+ <p>O‘zingizga kerakli barcha mahsulotlar bir joyda.</p>
+ <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Xaridni boshlash</button>
+</section>
+
+<main>
+<h2>Kategoriyalar</h2>
+<div class="categories" id="categories"></div>
+
+<h2 id="products">Ommabop mahsulotlar</h2>
+<div class="products" id="productList"></div>
+</main>
+
+<footer>
+ <div class="logo" style="color:white">ZMshop</div>
+ <p>Onlayn xaridlar uchun qulay manzil.</p>
+ <p>© 2026 ZMshop. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+const categories=[
+"Telefonlar va gadjetlar","Kompyuter va noutbuklar","Monitor va ofis texnikasi","Audio va video","Foto va kamera","O‘yin va konsollar","Maishiy texnika","Oshxona texnikasi","Idish-tovoq","Tozalash va kir yuvish","Mebel","Uy bezagi va interyer","To‘shak va tekstil","Yoritish va elektr","Ta’mirlash va qurilish","Santexnika","Bog‘ va tomorqa","Ayollar kiyimi","Erkaklar kiyimi","Bolalar kiyimi","Oyoq kiyim","Sumka va aksessuarlar","Soat va taqinchoqlar","Kosmetika va parvarish","Gigiyena va salomatlik","O‘yinchoqlar","Chaqaloqlar uchun","Maktab va kanselyariya","Kitoblar","Sport va fitnes","Velosiped va sayohat","Avtomobil aksessuarlari","Avto ehtiyot qismlar","Hayvonlar uchun","Sayohat va chamadonlar","Sovg‘alar va bayram","Oziq-ovqat va ichimliklar","Asbob-uskunalar"
+];
+const icons=["📱","💻","🖥️","🎧","📷","🎮","🧊","🍳","🍽️","🧹","🛋️","🏠","🛏️","💡","🛠️","🚿","🌱","👗","👔","🧒","👟","👜","⌚️","💄","🧴","🧸","🍼","📚","📖","🏋️","🚲","🚗","⚙️","🐾","🧳","🎁","🥤","🔧"];
+document.getElementById("categories").innerHTML=categories.map((c,i)=>`<div class="category" onclick="filterCategory('${c}')"><b>${icons[i]}</b>${c}</div>`).join("");
+
+const products=[
+{name:"Smartfon",price:"2 500 000 so‘m",icon:"📱",category:"Telefonlar va gadjetlar"},
+{name:"Noutbuk",price:"6 800 000 so‘m",icon:"💻",category:"Kompyuter va noutbuklar"},
+{name:"Simsiz quloqchin",price:"350 000 so‘m",icon:"🎧",category:"Audio va video"},
+{name:"Smart soat",price:"450 000 so‘m",icon:"⌚️",category:"Soat va taqinchoqlar"}
+];
+let cart=[];
+let activeCategory="";
+function renderProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)&&(!activeCategory||p.category===activeCategory));
+document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`<div class="product"><div class="pic">${p.icon}</div><h3>${p.name}</h3><div class="price">${p.price}</div><button onclick="addCart('${p.name}')">Savatchaga qo‘shish</button></div>`).join(""):"<p>Mahsulot topilmadi.</p>";
+}
+function searchProducts(){activeCategory="";renderProducts()}
+function filterCategory(c){activeCategory=c;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function addCart(name){cart.push(name);document.getElementById("count").textContent=cart.length;alert(name+" savatchaga qo‘shildi!")}
+function showCart(){alert(cart.length?"Savatcha: "+cart.join(", "):"Savatcha hozircha bo‘sh.")}
+renderProducts();
+</script>
+</body>
+</html>  
