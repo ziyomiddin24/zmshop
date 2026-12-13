@@ -67,7 +67,7 @@ const categories=[
 const icons=["📱","💻","🖥️","🎧","📷","🎮","🧊","🍳","🍽️","🧹","🛋️","🏠","🛏️","💡","🛠️","🚿","🌱","👗","👔","🧒","👟","👜","⌚️","💄","🧴","🧸","🍼","📚","📖","🏋️","🚲","🚗","⚙️","🐾","🧳","🎁","🥤","🔧"];
 document.getElementById("categories").innerHTML=categories.map((c,i)=>`<div class="category" onclick="filterCategory('${c}')"><b>${icons[i]}</b>${c}</div>`).join("");
 
-const products=[
+
 let products = [];
 
 async function loadProducts() {
@@ -105,10 +105,11 @@ async function loadProducts() {
       : "📦"
   }));
 
-  renderProducts();loadProducts();
+  renderProducts();
 }
-];
-let cart=[];
+
+let cart = [];
+
 let activeCategory="";
 function renderProducts(){
 let q=document.getElementById("search").value.toLowerCase();
@@ -120,6 +121,7 @@ function filterCategory(c){activeCategory=c;document.getElementById("search").va
 function addCart(name){cart.push(name);document.getElementById("count").textContent=cart.length;alert(name+" savatchaga qo‘shildi!")}
 function showCart(){alert(cart.length?"Savatcha: "+cart.join(", "):"Savatcha hozircha bo‘sh.")}
 renderProducts();
+ loadProducts();
 </script>
 <!-- Supabase ulanishi -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
