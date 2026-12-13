@@ -86,5 +86,18 @@ function addCart(name){cart.push(name);document.getElementById("count").textCont
 function showCart(){alert(cart.length?"Savatcha: "+cart.join(", "):"Savatcha hozircha bo‘sh.")}
 renderProducts();
 </script>
+ <!-- Supabase ulanishi -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "SUPABASE_LOYIHA_URL";
+  const SUPABASE_PUBLISHABLE_KEY = "SB_PUBLISHABLE_KALIT";
+
+  const supabaseClient = window.supabase.createClient(
+ const SUPABASE_URL = "https://kdmseusrkpvsiiqlrlap.supabase.co/rest/v1/";
+    SUPABASE_PUBLISHABLE_KEYsb_publishable_fTrb6YHoWjwzODlOqN5odQ_Wfz40VeU );
+
+  console.log("ZMshop Supabase ulanishi tayyor");
+</script>
 </body>
 </html>  
