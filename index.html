@@ -121,7 +121,6 @@ function filterCategory(c){activeCategory=c;document.getElementById("search").va
 function addCart(name){cart.push(name);document.getElementById("count").textContent=cart.length;alert(name+" savatchaga qo‘shildi!")}
 function showCart(){alert(cart.length?"Savatcha: "+cart.join(", "):"Savatcha hozircha bo‘sh.")}
 renderProducts();
- loadProducts();
 </script>
 <!-- Supabase ulanishi -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
