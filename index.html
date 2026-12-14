@@ -95,12 +95,13 @@ async function loadProducts() {
     return;
   }
 
-  products = data.map(p => ({
-    id: p.id,
-    name: p.name,
-    category: p.categories?.name || "",
-    price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
-    icon: p.image_url
+ products = data.map(p => ({
+  id: p.id,
+  name: p.name,
+  category: p.categories?.name || "",
+  price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
+  icon: p.image_url || "📦"
+}));
      <img src="${p.image_url}" alt="${p.name}" style="width:80%;height:80%;object-fit:contain;display:block;margin:auto;">
       : "📦"
   }));
