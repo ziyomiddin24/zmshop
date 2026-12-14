@@ -102,13 +102,9 @@ async function loadProducts() {
   price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
   icon: p.image_url || "📦"
 }));
-     <img src="${p.image_url}" alt="${p.name}" style="width:80%;height:80%;object-fit:contain;display:block;margin:auto;">
-      : "📦"
-  }));
 
-  renderProducts();
+renderProducts();
 }
-
 let cart = [];
 
 let activeCategory="";
