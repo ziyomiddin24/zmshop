@@ -121,7 +121,7 @@ async function loadProducts() {
   price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
   icon: p.image_url || "📦"
 }));
-
+console.log(products);
 renderProducts();
 }
 let cart = [];
