@@ -130,7 +130,7 @@ let activeCategory="";
 function renderProducts(){
 let q=document.getElementById("search").value.toLowerCase();
 let list=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)&&(!activeCategory||p.category===activeCategory));
-document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`<div class="product"><div class="pic">${p.icon && p.icon.startsWith("http") ? `<img src="${p.icon}" alt="${p.name}" style="width:80%;height:80%;object-fit:contain;display:block;margin:auto;">` : p.icon}</div><h3>${p.name}</h3><div class="price">${p.price}</div><button onclick="addCart('${p.name}')">Savatchaga qo‘shish</button></div>`).join(""):"<p>Mahsulot topilmadi.</p>";
+document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`<div class="product"><div class="pic">${p.icon && p.icon.startsWith("http") ? `<img src="${p.icon}" alt="${p.name}" style="width:95%;height:95%;object-fit:contain;display:block;margin:auto;">` : p.icon}</div><h3>${p.name}</h3><div class="price">${p.price}</div><button onclick="addCart('${p.name}')">Savatchaga qo‘shish</button></div>`).join(""):"<p>Mahsulot topilmadi.</p>";
 }
 function searchProducts(){activeCategory="";renderProducts()}
 function filterCategory(c){activeCategory=c;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
