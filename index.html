@@ -113,7 +113,7 @@ async function loadProducts() {
     console.error("Mahsulotlarni yuklashda xato:", error);
     return;
   }
-
+console.log("SUPABASEDAN KELGAN MA'LUMOT:", data);
  products = data.map(p => ({
   id: p.id,
   name: p.name,
