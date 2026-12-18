@@ -298,13 +298,18 @@ function renderCart() {
       </div>`;
   }).join("");
 
-  totalBox.innerHTML = `
-    <div style="background:#f3edff;padding:17px;border-radius:15px;margin-top:15px">
-      <div style="color:#77648f;font-size:12px">UMUMIY TO‘LOV</div>
-      <strong style="font-size:22px;color:#5420a8">
-        ${total.toLocaleString("uz-UZ")} so‘m
-      </strong>
-    </div>`;
+totalBox.innerHTML = `
+  <div style="background:#f3edff;padding:17px;border-radius:15px;margin-top:15px">
+    <div style="color:#77648f;font-size:12px">UMUMIY TO‘LOV</div>
+    <strong style="font-size:22px;color:#5420a8">
+      ${total.toLocaleString("uz-UZ")} so‘m
+    </strong>
+
+    <button onclick="checkout()"
+      style="width:100%;padding:15px;margin-top:18px;background:#6b35b5;color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer">
+      Buyurtma berish
+    </button>
+  </div>`;
 }
 
 function changeQty(index, amount) {
@@ -319,7 +324,28 @@ function changeQty(index, amount) {
   updateCartCount();
   renderCart();
 }
+function checkout() {
+  if (!cart.length) {
+    alert("Savatcha bo‘sh!");
+    return;
+  }
 
+  const name = prompt("Ismingizni kiriting:");
+  if (!name || !name.trim()) return;
+
+  const phone = prompt("Telefon raqamingizni kiriting:");
+  if (!phone || !phone.trim()) return;
+
+  const payment = confirm(
+    "To‘lov usuli: NAQD PUL\n\nBuyurtmani tasdiqlaysizmi?"
+  );
+
+  if (!payment) return;
+
+  alert(
+    "Rahmat, " + name + "!\nBuyurtmangiz qabul qilindi.\nTo‘lov: naqd pul."
+  );
+}
 
 function removeCart(index) {
   cart.splice(index, 1);
