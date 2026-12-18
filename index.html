@@ -193,24 +193,55 @@ function addCart(name) {
   alert(name + " savatchaga qo‘shildi!");
 }
 
+
 function showCart() {
   if (!document.getElementById("cartModal")) {
     document.body.insertAdjacentHTML("beforeend", `
-      <div id="cartModal" style="
-        position:fixed; inset:0; background:#160d25aa;
-        z-index:9999; display:flex; justify-content:flex-end;">
-        <div style="
-          background:white; width:min(430px,100%);
-          height:100%; padding:22px; box-sizing:border-box;
-          overflow:auto; border-radius:22px 0 0 22px;
-          font-family:Arial;">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <h2 style="color:#5420a8">🛒 ZMshop savatchasi</h2>
-            <button onclick="closeCart()" style="border:0;background:#f1eafa;border-radius:50%;padding:10px;font-size:20px">✕</button>
+      <div id="cartModal" onclick="if(event.target===this)closeCart()" style="
+        position:fixed;inset:0;background:rgba(20,10,35,.48);
+        backdrop-filter:blur(5px);z-index:99999;
+        display:flex;justify-content:flex-end;
+        animation:cartFade .25s ease;">
+        
+        <style>
+          @keyframes cartFade {from{opacity:0}to{opacity:1}}
+          @keyframes cartSlide {from{transform:translateX(100%)}to{transform:translateX(0)}}
+          #cartPanel {animation:cartSlide .3s ease}
+        </style>
+
+        <div id="cartPanel" style="
+          width:min(390px,92vw);height:100%;
+          background:#fff;border-radius:24px 0 0 24px;
+          box-shadow:-12px 0 45px #160d2530;
+          padding:22px;box-sizing:border-box;
+          display:flex;flex-direction:column;
+          font-family:Arial,sans-serif;">
+
+          <div style="display:flex;justify-content:space-between;
+            align-items:center;padding-bottom:18px;
+            border-bottom:1px solid #eee8f5;">
+            <div>
+              <div style="font-size:11px;color:#9878bd;
+                letter-spacing:2px;font-weight:bold;">ZMshop PREMIUM</div>
+              <h2 style="margin:5px 0 0;color:#29183e;font-size:22px;">
+                🛍️ Savatcha
+              </h2>
+            </div>
+            <button onclick="closeCart()" style="
+              width:38px;height:38px;border:0;border-radius:50%;
+              background:#f3edfa;color:#5420a8;
+              font-size:20px;cursor:pointer;">✕</button>
           </div>
-          <div id="cartItems"></div>
+
+          <div id="cartItems" style="flex:1;overflow-y:auto;"></div>
           <div id="cartTotal"></div>
-          <button onclick="clearCart()" style="width:100%;padding:12px;margin-top:12px;background:#fff0f0;color:#c62828;border:0;border-radius:12px">Savatchani bo‘shatish</button>
+
+          <button onclick="clearCart()" style="
+            margin-top:12px;padding:12px;border:1px solid #f0dede;
+            border-radius:13px;background:#fff8f8;color:#c34b4b;
+            font-weight:600;cursor:pointer;">
+            Savatchani bo‘shatish
+          </button>
         </div>
       </div>
     `);
@@ -218,6 +249,7 @@ function showCart() {
 
   renderCart();
 }
+
 
 function renderCart() {
   const items = document.getElementById("cartItems");
