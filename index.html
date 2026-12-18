@@ -87,6 +87,7 @@ const icons=["📱","💻","🖥️","🎧","📷","🎮","🧊","🍳","🍽️
 document.getElementById("categories").innerHTML=categories.map((c,i)=>`<div class="category" onclick="filterCategory('${c}')"><b>${icons[i]}</b>${c}</div>`).join("");
 
 
+
 let products = [];
 
 async function loadProducts() {
@@ -113,35 +114,67 @@ async function loadProducts() {
     console.error("Mahsulotlarni yuklashda xato:", error);
     return;
   }
-console.log("SUPABASEDAN KELGAN MA'LUMOT:", data);
- products = data.map(p => ({
-  id: p.id,
-  name: p.name,
- category: Array.isArray(p.categories)
-  ? (p.categories[0]?.name || "")
-  : (p.categories?.name || ""),
-  price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
-  icon: p.image_url || "📦"
-}));
-console.log(products);
-renderProducts();
-}
-let cart = [];
 
-let activeCategory="";
-function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)&&(!activeCategory||p.category===activeCategory));
-document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`<div class="product"><div class="pic">${p.icon && p.icon.startsWith("http") ? `<img src="${p.icon}" alt="${p.name}" style="width:95%;height:95%;object-fit:contain;display:block;margin:auto;">` : p.icon}</div><h3>${p.name}</h3><div class="price">${p.price}</div><button onclick="addCart('${p.name}')">Savatchaga qo‘shish</button></div>`).join(""):"<p>Mahsulot topilmadi.</p>";
+  console.log("SUPABASEDAN KELGAN MA'LUMOT:", data);
+
+  products = data.map(p => ({
+    id: p.id,
+    name: p.name,
+    category: Array.isArray(p.categories)
+      ? (p.categories[0]?.name || "")
+      : (p.categories?.name || ""),
+    price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
+    icon: p.image_url || "📦"
+  }));
+
+  console.log(products);
+  renderProducts();
 }
-function searchProducts(){activeCategory="";renderProducts()}
-function filterCategory(c){activeCategory=c;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
-function addCart(name){
+
+let cart = [];
+let activeCategory = "";
+
+function renderProducts() {
+  let q = document.getElementById("search").value.toLowerCase();
+
+  let list = products.filter(p =>
+    (p.name + " " + p.category).toLowerCase().includes(q) &&
+    (!activeCategory || p.category === activeCategory)
+  );
+
+  document.getElementById("productList").innerHTML = list.length
+    ? list.map((p, i) => `
+      <div class="product">
+        <div class="pic">
+          ${p.icon && p.icon.startsWith("http")
+            ? `<img src="${p.icon}" alt="${p.name}" style="width:95%;height:95%;object-fit:contain;display:block;margin:auto;">`
+            : p.icon}
+        </div>
+        <h3>${p.name}</h3>
+        <div class="price">${p.price}</div>
+        <button onclick="addCart('${p.name}')">Savatchaga qo‘shish</button>
+      </div>
+    `).join("")
+    : "<p>Mahsulot topilmadi.</p>";
+}
+
+function searchProducts() {
+  activeCategory = "";
+  renderProducts();
+}
+
+function filterCategory(c) {
+  activeCategory = c;
+  document.getElementById("search").value = "";
+  renderProducts();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function addCart(name) {
   const product = products.find(p => p.name === name);
   if (!product) return;
 
   const price = Number(product.price.replace(/[^\d]/g, ""));
-
   const existing = cart.find(item => item.name === name);
 
   if (existing) {
@@ -159,7 +192,8 @@ function addCart(name){
 
   alert(name + " savatchaga qo‘shildi!");
 }
-function showCart(){
+
+function showCart() {
   if (!document.getElementById("cartModal")) {
     document.body.insertAdjacentHTML("beforeend", `
       <div id="cartModal" style="
@@ -182,10 +216,10 @@ function showCart(){
     `);
   }
 
-renderCart();
+  renderCart();
 }
 
-function renderCart(){
+function renderCart() {
   const items = document.getElementById("cartItems");
   const totalBox = document.getElementById("cartTotal");
 
@@ -200,9 +234,8 @@ function renderCart(){
     return;
   }
 
-
-
   let total = 0;
+
 
   let message = "ZMshop SAVATCHA\n\n";
 
