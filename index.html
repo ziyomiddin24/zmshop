@@ -160,7 +160,14 @@ function addCart(name){
   alert(name + " savatchaga qo‘shildi!");
 }
 
-function showCart(){
+function showCart(){function removeCart(index){
+  cart.splice(index, 1);
+
+  document.getElementById("count").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  showCart();
+}
   if (!cart.length) {
     alert("Savatcha hozircha bo‘sh.");
     return;
