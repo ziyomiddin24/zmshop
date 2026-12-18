@@ -194,12 +194,7 @@ function addCart(name) {
 }
 
 
-  document.getElementById("count").textContent =
-    cart.reduce((sum, item) => sum + item.quantity, 0);
-
-  alert(name + " savatchaga qo‘shildi!");
-}
-
+ 
 
 function showCart() {
   if (!document.getElementById("cartModal")) {
