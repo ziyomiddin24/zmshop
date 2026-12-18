@@ -170,7 +170,6 @@ function filterCategory(c) {
   document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 
-
 function addCart(name) {
   const product = products.find(p => p.name === name);
   if (!product) return;
@@ -182,6 +181,7 @@ function addCart(name) {
     existing.quantity++;
   } else {
     cart.push({
+      product_id: product.id,
       name: name,
       price: price,
       image: product.icon,
