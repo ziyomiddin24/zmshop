@@ -182,7 +182,7 @@ function showCart(){
     `);
   }
 
-  renderCart();
+renderCart();
 }
 
 function renderCart(){
@@ -190,78 +190,17 @@ function renderCart(){
   const totalBox = document.getElementById("cartTotal");
 
   if (!cart.length) {
-    items.innerHTML = "<p style='text-align:center;padding:35px;color:#777'>Savatcha hozircha bo‘sh 🛍️</p>";
+    items.innerHTML = `
+      <div style="text-align:center;padding:35px 10px;color:#888">
+        <div style="font-size:42px">🛍️</div>
+        <h3>Savatchangiz bo‘sh</h3>
+        <p>Yoqtirgan mahsulotlaringizni tanlang</p>
+      </div>`;
     totalBox.innerHTML = "";
     return;
   }
 
   let total = 0;
-
-  items.innerHTML = cart.map((item, index) => {
-    const sum = item.price * item.quantity;
-    total += sum;
-
-    return `
-      <div style="padding:15px 0;border-bottom:1px solid #eee">
-        <b>${item.name}</b>
-        <p style="color:#673ab7">${item.price.toLocaleString("uz-UZ")} so‘m</p>
-        <div style="display:flex;align-items:center;gap:12px">
-          <button onclick="changeQty(${index},-1)">−</button>
-          <b>${item.quantity}</b>
-          <button onclick="changeQty(${index},1)">+</button>
-          <button onclick="removeCart(${index})" style="margin-left:auto;color:#d32f2f">O‘chirish ✕</button>
-        </div>
-        <b>Jami: ${sum.toLocaleString("uz-UZ")} so‘m</b>
-      </div>
-    `;
-  }).join("");
-
-  totalBox.innerHTML = `
-    <h2 style="color:#5420a8;text-align:right">
-      Jami: ${total.toLocaleString("uz-UZ")} so‘m
-    </h2>
-  `;
-}
-
-function changeQty(index, amount){
-  cart[index].quantity += amount;
-  if (cart[index].quantity <= 0) cart.splice(index,1);
-  updateCartCount();
-  renderCart();
-}
-
-function removeCart(index){
-  cart.splice(index,1);
-  updateCartCount();
-  renderCart();
-}
-
-function clearCart(){
-  if (!confirm("Savatchani butunlay bo‘shatamizmi?")) return;
-  cart = [];
-  updateCartCount();
-  renderCart();
-}
-
-function updateCartCount(){
-  document.getElementById("count").textContent =
-    cart.reduce((sum,item) => sum + item.quantity,0);
-}
-
-function closeCart(){
-  document.getElementById("cartModal")?.remove();
-}
-  cart.splice(index, 1);
-
-  document.getElementById("count").textContent =
-    cart.reduce((sum, item) => sum + item.quantity, 0);
-
-  showCart();
-}
-  if (!cart.length) {
-    alert("Savatcha hozircha bo‘sh.");
-    return;
-  }
 
   let total = 0;
 
