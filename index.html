@@ -266,7 +266,6 @@ function renderCart() {
     totalBox.innerHTML = "";
     return;
   }
-  let total = 0;
 
   items.innerHTML = cart.map((item, index) => {
     const sum = item.price * item.quantity;
