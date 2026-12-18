@@ -263,7 +263,64 @@ function renderCart() {
         <p>Yoqtirgan mahsulotlaringizni tanlang</p>
       </div>`;
     totalBox.innerHTML = "";
-    return;
+    return;  let total = 0;
+
+  items.innerHTML = cart.map((item, index) => {
+    const sum = item.price * item.quantity;
+    total += sum;
+
+    return `
+      <div style="padding:15px 0;border-bottom:1px solid #eee">
+        <b style="font-size:15px;color:#30213f">${item.name}</b>
+        <p style="color:#7040b4;font-weight:bold">
+          ${item.price.toLocaleString("uz-UZ")} so‘m
+        </p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onclick="changeQty(${index},-1)">−</button>
+          <b>${item.quantity}</b>
+          <button onclick="changeQty(${index},1)">+</button>
+          <button onclick="removeCart(${index})">✕</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  totalBox.innerHTML = `
+    <h3 style="color:#5420a8">
+      Jami: ${total.toLocaleString("uz-UZ")} so‘m
+    </h3>`;
+}
+  function changeQty(index, amount) {
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
+  updateCartCount();
+  renderCart();
+}
+
+function removeCart(index) {
+  cart.splice(index, 1);
+  updateCartCount();
+  renderCart();
+}
+
+function clearCart() {
+  if (!confirm("Savatchani bo‘shatamizmi?")) return;
+  cart = [];
+  updateCartCount();
+  renderCart();
+}
+
+function updateCartCount() {
+  document.getElementById("count").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function closeCart() {
+  document.getElementById("cartModal")?.remove();
+}
   }
 
   let total = 0;
