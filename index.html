@@ -136,8 +136,54 @@ document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`<d
 }
 function searchProducts(){activeCategory="";renderProducts()}
 function filterCategory(c){activeCategory=c;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
-function addCart(name){cart.push(name);document.getElementById("count").textContent=cart.length;alert(name+" savatchaga qo‘shildi!")}
-function showCart(){alert(cart.length?"Savatcha: "+cart.join(", "):"Savatcha hozircha bo‘sh.")}
+function addCart(name){
+  const product = products.find(p => p.name === name);
+  if (!product) return;
+
+  const price = Number(product.price.replace(/[^\d]/g, ""));
+
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      quantity: 1
+    });
+  }
+
+  document.getElementById("count").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  alert(name + " savatchaga qo‘shildi!");
+}
+
+function showCart(){
+  if (!cart.length) {
+    alert("Savatcha hozircha bo‘sh.");
+    return;
+  }
+
+  let total = 0;
+
+  let message = "ZMshop SAVATCHA\n\n";
+
+  cart.forEach(item => {
+    const sum = item.price * item.quantity;
+    total += sum;
+
+    message += item.name + "\n";
+    message += item.quantity + " dona × " +
+      item.price.toLocaleString("uz-UZ") + " so‘m = " +
+      sum.toLocaleString("uz-UZ") + " so‘m\n\n";
+  });
+
+  message += "JAMI: " + total.toLocaleString("uz-UZ") + " so‘m";
+
+  alert(message);
+}
 renderProducts();
 </script>
 <!-- Supabase ulanishi -->
