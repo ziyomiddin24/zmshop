@@ -170,6 +170,7 @@ function filterCategory(c) {
   document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 
+
 function addCart(name) {
   const product = products.find(p => p.name === name);
   if (!product) return;
@@ -183,9 +184,15 @@ function addCart(name) {
     cart.push({
       name: name,
       price: price,
+      image: product.icon,
       quantity: 1
     });
   }
+
+  updateCartCount();
+  renderCart();
+}
+
 
   document.getElementById("count").textContent =
     cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -304,12 +311,20 @@ function renderCart() {
       </strong>
     </div>`;
 }
- function changeQty(index, amount) {
+
+function changeQty(index, amount) {
+  if (!cart[index]) return;
+
   cart[index].quantity += amount;
-  if (cart[index].quantity <= 0) cart.splice(index, 1);
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
   updateCartCount();
   renderCart();
 }
+
 
 function removeCart(index) {
   cart.splice(index, 1);
