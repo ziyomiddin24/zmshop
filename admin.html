@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZMshop — Admin panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f5f9;margin:0;padding:20px;color:#222}
+.wrap{max-width:1000px;margin:auto}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 15px #0000000b}
+h1{color:#6534c9}
+input,button,select{padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+input{display:block;width:100%;box-sizing:border-box;margin:10px 0}
+button{background:#6534c9;color:white;border:0;cursor:pointer}
+.order{background:white;padding:18px;border-radius:12px;margin:14px 0;border:1px solid #eee}
+.muted{color:#777;font-size:14px}
+.hidden{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{padding:7px 10px;border-radius:7px;background:#f0eaff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ZMshop Admin</h1>
+
+  <div class="card" id="loginBox">
+    <h2>Administrator kirishi</h2>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Parol">
+    <button onclick="login()">Kirish</button>
+    <p id="message" class="muted"></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <div class="row">
+        <h2>Buyurtmalar</h2>
+        <button onclick="loadOrders()">Yangilash</button>
+        <button onclick="logout()">Chiqish</button>
+      </div>
+      <p id="count" class="muted"></p>
+    </div>
+    <div id="orders"></div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://kdmseusrkpvsiiqlrlap.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fTrb6YHoWjwzODlOqN5odQ_Wfz40VeU";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const labels = {
+  pending: "Yangi",
+  confirmed: "Tasdiqlandi",
+  preparing: "Tayyorlanmoqda",
+  completed: "Bajarildi",
+  cancelled: "Bekor qilindi"
+};
+
+async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("message");
+
+  msg.textContent = "Tekshirilmoqda...";
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    msg.textContent = "Kirish xatosi: " + error.message;
+    return;
+  }
+
+  await checkAdmin(data.user);
+}
+
+async function checkAdmin(user){
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error || !data){
+    await db.auth.signOut();
+    document.getElementById("message").textContent =
+      "Sizga administrator ruxsati berilmagan.";
+    return;
+  }
+
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+  await loadOrders();
+}
+
+async function loadOrders(){
+  const box = document.getElementById("orders");
+  box.innerHTML = "Buyurtmalar yuklanmoqda...";
+
+  const {data,error} = await db
+    .from("orders")
+    .select(`
+      id, order_number, customer_name, customer_phone,
+      total_amount, payment_method, status, delivery_type,
+      created_at,
+      order_items(
+        quantity, unit_price, total_price,
+        products(name)
+      )
+    `)
+    .order("created_at",{ascending:false})
+    .limit(100);
+
+  if(error){
+    box.textContent = "Xatolik: " + error.message;
+    return;
+  }
+
+  document.getElementById("count").textContent =
+    "Jami buyurtmalar: " + data.length;
+
+  if(!data.length){
+    box.innerHTML = "Hozircha buyurtmalar yo‘q.";
+    return;
+  }
+
+  box.innerHTML = data.map(o => `
+    <div class="order">
+      <h3>${safe(o.order_number)}</h3>
+      <p><b>Xaridor:</b> ${safe(o.customer_name)}</p>
+      <p><b>Telefon:</b> ${safe(o.customer_phone)}</p>
+      <p><b>To‘lov:</b> ${safe(o.payment_method || "-")}</p>
+      <p><b>Olib ketish / yetkazish:</b> ${safe(o.delivery_type)}</p>
+      <p><b>Jami:</b> ${Number(o.total_amount).toLocaleString("uz-UZ")} so‘m</p>
+      <p><b>Mahsulotlar:</b></p>
+      <ul>
+        ${(o.order_items || []).map(i => `
+          <li>${safe(i.products?.name || "Mahsulot")}
+          — ${i.quantity} dona ×
+          ${Number(i.unit_price).toLocaleString("uz-UZ")} so‘m</li>
+        `).join("")}
+      </ul>
+      <p class="status">Holati: ${safe(labels[o.status] || o.status)}</p>
+      <div class="row">
+        <select id="status-${o.id}">
+          ${Object.entries(labels).map(([value,label]) =>
+            `<option value="${value}" ${o.status===value?"selected":""}>${label}</option>`
+          ).join("")}
+        </select>
+        <button onclick="saveStatus(${o.id})">Holatni saqlash</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function saveStatus(id){
+  const status = document.getElementById("status-"+id).value;
+
+  const {error} = await db
+    .from("orders")
+    .update({status})
+    .eq("id",id);
+
+  if(error){
+    alert("Saqlashda xato: " + error.message);
+    return;
+  }
+
+  alert("Buyurtma holati yangilandi!");
+  await loadOrders();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+db.auth.getSession().then(async ({data}) => {
+  if(data.session) await checkAdmin(data.session.user);
+});
+</script>
+</body>
+</html>
