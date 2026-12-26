@@ -50,7 +50,26 @@ const SUPABASE_URL = "https://kdmseusrkpvsiiqlrlap.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fTrb6YHoWjwzODlOqN5odQ_Wfz40VeU";
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let ordersChannel = null;
 
+function subscribeOrders() {
+  if (ordersChannel) return;
+
+  ordersChannel = db
+    .channel("admin-orders-live")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "orders"
+      },
+      () => {
+        loadOrders();
+      }
+    )
+    .subscribe();
+}
 const labels = {
   pending: "Yangi",
   confirmed: "Tasdiqlandi",
@@ -93,6 +112,7 @@ async function checkAdmin(user){
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("panel").classList.remove("hidden");
   await loadOrders();
+  subscribeOrders();
 }
 
 async function loadOrders(){
