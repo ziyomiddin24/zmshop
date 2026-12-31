@@ -65,6 +65,92 @@ footer p{margin-top:10px;color:#ddd}
   border-radius: 8px;
   cursor: pointer;
 }
+  /* ZMshop Premium Hero Banner */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  padding: 65px 7%;
+  margin: 25px auto;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #35145c, #7135bd, #a45de0);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 15px 40px rgba(75,35,120,.22);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 9px 15px;
+  margin-bottom: 18px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.17);
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #f1e8ff;
+  margin-bottom: 25px;
+}
+
+.hero button {
+  background: white;
+  color: #7135bd;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 13px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.hero-decoration {
+  font-size: 120px;
+  opacity: .9;
+  animation: heroFloat 3s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@media(max-width:600px) {
+  .hero {
+    min-height: 280px;
+    padding: 35px 22px;
+    margin: 15px 10px;
+  }
+  .hero-decoration {
+    font-size: 55px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+}
  /* ZMshop Premium Product Cards */
 .product {
   position: relative;
@@ -146,9 +232,15 @@ footer p{margin-top:10px;color:#ddd}
 </header>
 
 <section class="hero">
- <h1>ZMshop — xarid qilish oson!</h1>
- <p>O‘zingizga kerakli barcha mahsulotlar bir joyda.</p>
- <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Xaridni boshlash</button>
+  <div class="hero-content">
+    <div class="hero-badge">✨ ZMshop — yangi xarid tajribasi</div>
+    <h1>Orzuingizdagi mahsulotlar — bir joyda!</h1>
+    <p>Sevimli mahsulotlaringizni toping, tanlang va qulay xarid qiling.</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      🛍️ Xaridni boshlash
+    </button>
+  </div>
+  <div class="hero-decoration">🛍️</div>
 </section>
 
 <main>
