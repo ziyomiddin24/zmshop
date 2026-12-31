@@ -154,7 +154,19 @@ clearCart: "Savatchani bo‘shatish",
 chooseProducts: "Yoqtirgan mahsulotlaringizni tanlang",
 totalPayment: "UMUMIY TO‘LOV",
 order: "Buyurtma berish",
-    notFound: "Mahsulot topilmadi."
+  notFound: "Mahsulot topilmadi.",
+emptyOrder: "Savatcha bo‘sh!",
+enterName: "Ismingizni kiriting:",
+enterPhone: "Telefon raqamingizni kiriting:",
+paymentConfirm: "TO‘LOV: NAQD PUL\nOLIB KETISH: ZMshop asosiy do‘koni\n\nBuyurtmani tasdiqlaysizmi?",
+orderSuccess: "Buyurtmangiz muvaffaqiyatli saqlandi!",
+orderNumber: "Buyurtma raqami: ",
+total: "Jami: ",
+paymentCash: "Naqd pul",
+pickup: "ZMshop",
+orderError: "Buyurtma saqlanmadi: ",
+orderMissing: "Buyurtma natijasi olinmadi. Do‘kon bilan bog‘laning.",
+generalError: "Xatolik yuz berdi. Buyurtma saqlanmadi."
   },
   ru: {
     search: "Поиск товаров...",
@@ -172,7 +184,19 @@ clearCart: "Очистить корзину",
 chooseProducts: "Выберите понравившиеся товары",
 totalPayment: "ИТОГО К ОПЛАТЕ",
 order: "Оформить заказ",
-    notFound: "Товар не найден."
+   notFound: "Товар не найден.",
+emptyOrder: "Корзина пуста!",
+enterName: "Введите ваше имя:",
+enterPhone: "Введите номер телефона:",
+paymentConfirm: "ОПЛАТА: НАЛИЧНЫМИ\nСАМОВЫВОЗ: Главный магазин ZMshop\n\nПодтвердить заказ?",
+orderSuccess: "Ваш заказ успешно сохранён!",
+orderNumber: "Номер заказа: ",
+total: "Итого: ",
+paymentCash: "Наличными",
+pickup: "ZMshop",
+orderError: "Заказ не сохранён: ",
+orderMissing: "Результат заказа не получен. Свяжитесь с магазином.",
+generalError: "Произошла ошибка. Заказ не сохранён."
   },
   en: {
     search: "Search products...",
@@ -190,7 +214,19 @@ clearCart: "Clear cart",
 chooseProducts: "Choose your favorite products",
 totalPayment: "TOTAL PAYMENT",
 order: "Place order",
-    notFound: "Product not found."
+   notFound: "Product not found.",
+emptyOrder: "Your cart is empty!",
+enterName: "Please enter your name:",
+enterPhone: "Please enter your phone number:",
+paymentConfirm: "PAYMENT: CASH\nPICKUP: ZMshop Main Store\n\nDo you confirm the order?",
+orderSuccess: "Your order has been saved successfully!",
+orderNumber: "Order number: ",
+total: "Total: ",
+paymentCash: "Cash",
+pickup: "ZMshop",
+orderError: "Order was not saved: ",
+orderMissing: "Order result was not received. Please contact the store.",
+generalError: "An error occurred. Order was not saved."
   }
 };
 
@@ -507,23 +543,20 @@ function changeQty(index, amount) {
 }
 
 async function checkout() {
+  const t = translations[currentLang] || translations.uz;
+
   if (!cart.length) {
-    alert("Savatcha bo‘sh!");
+    alert(t.emptyOrder);
     return;
   }
 
-  const name = prompt("Ismingizni kiriting:");
+  const name = prompt(t.enterName);
   if (!name || !name.trim()) return;
 
-  const phone = prompt("Telefon raqamingizni kiriting:");
+  const phone = prompt(t.enterPhone);
   if (!phone || !phone.trim()) return;
 
-  const payment = confirm(
-    "TO‘LOV: NAQD PUL\n" +
-    "OLIB KETISH: ZMshop asosiy do‘koni\n\n" +
-    "Buyurtmani tasdiqlaysizmi?"
-  );
-
+  const payment = confirm(t.paymentConfirm);
   if (!payment) return;
 
   try {
@@ -541,23 +574,25 @@ async function checkout() {
 
     if (error) {
       console.error("Buyurtma xatosi:", error);
-      alert("Buyurtma saqlanmadi: " + error.message);
+      alert(t.orderError + error.message);
       return;
     }
 
     const order = Array.isArray(data) ? data[0] : data;
 
     if (!order || !order.order_number) {
-      alert("Buyurtma natijasi olinmadi. Do‘kon bilan bog‘laning.");
+      alert(t.orderMissing);
       return;
     }
 
     alert(
-      "Buyurtmangiz muvaffaqiyatli saqlandi!\n\n" +
-      "Buyurtma raqami: " + order.order_number +
-      "\nJami: " +
+      t.orderSuccess + "\n\n" +
+      t.orderNumber + order.order_number +
+      "\n" + t.total +
       Number(order.total_amount).toLocaleString("uz-UZ") +
-      " so‘m\nTo‘lov: Naqd pul\nOlib ketish: ZMshop"
+      " so‘m\n" +
+      t.paymentCash + "\n" +
+      t.pickup
     );
 
     cart = [];
@@ -570,7 +605,7 @@ async function checkout() {
 
   } catch (err) {
     console.error(err);
-    alert("Xatolik yuz berdi. Buyurtma saqlanmadi.");
+    alert(t.generalError);
   }
 }
 
