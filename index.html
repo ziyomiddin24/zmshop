@@ -65,6 +65,62 @@ footer p{margin-top:10px;color:#ddd}
   border-radius: 8px;
   cursor: pointer;
 }
+ /* ZMshop Premium Product Cards */
+.product {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #eee7f7;
+  border-radius: 20px;
+  padding: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(75, 35, 120, 0.07);
+  transition: all .25s ease;
+}
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(75, 35, 120, 0.16);
+  border-color: #c9a9f0;
+}
+.product .pic {
+  height: 190px;
+  background: linear-gradient(145deg, #faf7ff, #f0e8ff);
+  border-radius: 15px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.product h3 {
+  color: #29183e;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.product .price {
+  color: #7135bd;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+.product button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7135bd, #a45de0);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+.product button:hover {
+  background: linear-gradient(135deg, #5420a8, #843dcc);
+  transform: scale(1.02);
+}
+@media (max-width: 480px) {
+  .product .pic { height: 135px; }
+  .product { padding: 10px; }
+} 
 </style>
  <meta name="google-site-verification" content="Mny8LhQ0u96lbF7V1HvAdATm5wg_9LMhN554xBabgks" /> 
   <meta name="description" content="ZMshop — Toshkentdagi zamonaviy onlayn do‘kon. Oziq-ovqat, ichimliklar va kundalik mahsulotlarni qulay narxlarda xarid qiling.">
@@ -409,75 +465,7 @@ function showCart() {
         backdrop-filter:blur(5px);z-index:99999;
         display:flex;justify-content:flex-end;
         animation:cartFade .25s ease;">
-        /* ZMshop Premium Product Cards */
-
-.product {
-  position: relative;
-  background: #ffffff;
-  border: 1px solid #eee7f7;
-  border-radius: 20px;
-  padding: 16px;
-  overflow: hidden;
-  box-shadow: 0 5px 18px rgba(75, 35, 120, 0.07);
-  transition: all .25s ease;
-}
-
-.product:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(75, 35, 120, 0.16);
-  border-color: #c9a9f0;
-}
-
-.product .pic {
-  height: 190px;
-  background: linear-gradient(145deg, #faf7ff, #f0e8ff);
-  border-radius: 15px;
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-
-.product h3 {
-  color: #29183e;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 10px 0;
-}
-
-.product .price {
-  color: #7135bd;
-  font-size: 20px;
-  font-weight: 800;
-  margin: 12px 0;
-}
-
-.product button {
-  width: 100%;
-  padding: 12px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #7135bd, #a45de0);
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.product button:hover {
-  background: linear-gradient(135deg, #5420a8, #843dcc);
-  transform: scale(1.02);
-}
-
-@media (max-width: 480px) {
-  .product .pic {
-    height: 135px;
-  }
-
-  .product {
-    padding: 10px;
-  }
-}
+       
         <style>
           @keyframes cartFade {from{opacity:0}to{opacity:1}}
           @keyframes cartSlide {from{transform:translateX(100%)}to{transform:translateX(0)}}
