@@ -128,9 +128,35 @@ footer p{margin-top:10px;color:#ddd}
 }
 
 .hero-decoration {
-  font-size: 120px;
-  opacity: .9;
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  transform: rotate(-5deg);
+}
+
+.hero-decoration span {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,.17);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 18px;
+  font-size: 35px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
   animation: heroFloat 3s ease-in-out infinite;
+}
+
+.hero-decoration span:nth-child(even) {
+  animation-delay: .5s;
+}
+
+.hero-decoration span:nth-child(3n) {
+  animation-delay: 1s;
 }
 
 @keyframes heroFloat {
@@ -140,13 +166,36 @@ footer p{margin-top:10px;color:#ddd}
 
 @media(max-width:600px) {
   .hero {
-    min-height: 280px;
-    padding: 35px 22px;
+    min-height: 360px;
+    padding: 30px 20px;
     margin: 15px 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
   }
+
+  .hero-content {
+    width: 100%;
+  }
+
   .hero-decoration {
-    font-size: 55px;
+    width: 100%;
+    max-width: 280px;
+    align-self: center;
+    transform: rotate(0);
+    gap: 8px;
   }
+
+  .hero-decoration span {
+    height: 55px;
+    font-size: 27px;
+    border-radius: 13px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
   .hero p {
     font-size: 14px;
   }
@@ -233,14 +282,19 @@ footer p{margin-top:10px;color:#ddd}
 
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-badge">✨ ZMshop — yangi xarid tajribasi</div>
-    <h1>Orzuingizdagi mahsulotlar — bir joyda!</h1>
-    <p>Sevimli mahsulotlaringizni toping, tanlang va qulay xarid qiling.</p>
+    <div class="hero-badge">✨ ZMshop — minglab imkoniyatlar bir joyda!</div>
+    <h1>Barcha xaridlaringiz bir manzilda!</h1>
+    <p>Elektronika, kiyim-kechak, uy jihozlari, kosmetika, oziq-ovqat, bolalar mahsulotlari va yana ko‘plab toifalar!</p>
     <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
       🛍️ Xaridni boshlash
     </button>
   </div>
-  <div class="hero-decoration">🛍️</div>
+
+  <div class="hero-decoration">
+    <span>📱</span><span>💻</span><span>👗</span>
+    <span>🏠</span><span>🎧</span><span>🧸</span>
+    <span>⌚</span><span>💄</span><span>🛒</span>
+  </div>
 </section>
 
 <main>
