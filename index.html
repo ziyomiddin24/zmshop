@@ -118,17 +118,18 @@ async function loadProducts() {
   }
 
   console.log("SUPABASEDAN KELGAN MA'LUMOT:", data);
-
-  products = data.map(p => ({
-    id: p.id,
-    name: p.name,
-    category: Array.isArray(p.categories)
-      ? (p.categories[0]?.name || "")
-      : (p.categories?.name || ""),
-    price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
-    icon: p.image_url || "📦"
-  }));
-
+products = data.map(p => ({
+  id: p.id,
+  name: p.name,
+  description: p.description || "",
+  category: Array.isArray(p.categories)
+    ? (p.categories[0]?.name || "")
+    : (p.categories?.name || ""),
+  price: Number(p.price).toLocaleString("uz-UZ") + " so‘m",
+  rawPrice: Number(p.price),
+  stock: Number(p.stock_quantity || 0),
+  icon: p.image_url || "📦"
+}));
   console.log(products);
   renderProducts();
 }
@@ -145,8 +146,8 @@ function renderProducts() {
   );
 
   document.getElementById("productList").innerHTML = list.length
-    ? list.map((p, i) => `
-      <div class="product">
+    ? list.map(p => `
+      <div class="product" onclick="openProduct(${p.id})" style="cursor:pointer">
         <div class="pic">
           ${p.icon && p.icon.startsWith("http")
             ? `<img src="${p.icon}" alt="${p.name}" style="width:95%;height:95%;object-fit:contain;display:block;margin:auto;">`
@@ -154,12 +155,39 @@ function renderProducts() {
         </div>
         <h3>${p.name}</h3>
         <div class="price">${p.price}</div>
-        <button onclick="addCart('${p.name}')">Savatchaga qo‘shish</button>
+        <button onclick="event.stopPropagation();addCart('${p.name}')">
+          Savatchaga qo‘shish
+        </button>
       </div>
     `).join("")
     : "<p>Mahsulot topilmadi.</p>";
 }
+function openProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
 
+  const url = new URL(window.location.href);
+  url.searchParams.set("product", id);
+  window.history.pushState({}, "", url);
+
+  alert(
+    product.name + "\n\n" +
+    "Narxi: " + product.price + "\n" +
+    "Tavsifi: " + (product.description || "Tavsif mavjud emas") + "\n" +
+    "Omborda: " + product.stock + " dona"
+  );
+}  
+function checkProductUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const id = Number(params.get("product"));
+
+  if (!id) return;
+
+  const product = products.find(p => p.id === id);
+  if (product) openProduct(product.id);
+}
+
+window.addEventListener("popstate", checkProductUrl);  
 function searchProducts() {
   activeCategory = "";
   renderProducts();
