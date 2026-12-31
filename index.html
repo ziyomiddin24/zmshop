@@ -120,7 +120,6 @@ function renderCategories() {
     ).join("");
 }
 
-renderCategories();
 let currentLang = localStorage.getItem("zmshop_lang") || "uz";
 
 const translations = {
@@ -200,14 +199,15 @@ if (clearLabel) clearLabel.textContent = t.clearCart;
 
   document.querySelector("main h2").textContent = t.categories;
   document.getElementById("products").textContent = t.popular;
-renderCategories();
+
   document.querySelector("footer p").textContent = t.footer;
   document.querySelectorAll("footer p")[1].textContent =
     "© 2026 ZMshop. " + t.rights;
 }
-  setLanguage(currentLang);
+  
 let products = [];
-
+  
+setLanguage(currentLang);
 async function loadProducts() {
   const { data, error } = await supabaseClient
     .from("products")
