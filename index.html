@@ -99,9 +99,28 @@ const categories=[
 "Telefonlar va gadjetlar","Kompyuter va noutbuklar","Monitor va ofis texnikasi","Audio va video","Foto va kamera","O‘yin va konsollar","Maishiy texnika","Oshxona texnikasi","Idish-tovoq","Tozalash va kir yuvish","Mebel","Uy bezagi va interyer","To‘shak va tekstil","Yoritish va elektr","Ta’mirlash va qurilish","Santexnika","Bog‘ va tomorqa","Ayollar kiyimi","Erkaklar kiyimi","Bolalar kiyimi","Oyoq kiyim","Sumka va aksessuarlar","Soat va taqinchoqlar","Kosmetika va parvarish","Gigiyena va salomatlik","O‘yinchoqlar","Chaqaloqlar uchun","Maktab va kanselyariya","Kitoblar","Sport va fitnes","Velosiped va sayohat","Avtomobil aksessuarlari","Avto ehtiyot qismlar","Hayvonlar uchun","Sayohat va chamadonlar","Sovg‘alar va bayram","Oziq-ovqat va ichimliklar","Asbob-uskunalar"
 ];
 const icons=["📱","💻","🖥️","🎧","📷","🎮","🧊","🍳","🍽️","🧹","🛋️","🏠","🛏️","💡","🛠️","🚿","🌱","👗","👔","🧒","👟","👜","⌚️","💄","🧴","🧸","🍼","📚","📖","🏋️","🚲","🚗","⚙️","🐾","🧳","🎁","🥤","🔧"];
-document.getElementById("categories").innerHTML=categories.map((c,i)=>`<div class="category" onclick="filterCategory('${c}')"><b>${icons[i]}</b>${c}</div>`).join("");
+const categoryTranslations = {
+  uz: categories,
+  ru: [
+    "Телефоны и гаджеты","Компьютеры и ноутбуки","Мониторы и офисная техника","Аудио и видео","Фото и камеры","Игры и консоли","Бытовая техника","Техника для кухни","Посуда","Уборка и стирка","Мебель","Декор и интерьер","Постельные принадлежности и текстиль","Освещение и электрика","Ремонт и строительство","Сантехника","Сад и огород","Женская одежда","Мужская одежда","Детская одежда","Обувь","Сумки и аксессуары","Часы и украшения","Косметика и уход","Гигиена и здоровье","Игрушки","Для малышей","Школа и канцелярия","Книги","Спорт и фитнес","Велосипеды и путешествия","Автоаксессуары","Автозапчасти","Для животных","Путешествия и чемоданы","Подарки и праздники","Продукты и напитки","Инструменты"
+  ],
+  en: [
+    "Phones and gadgets","Computers and laptops","Monitors and office equipment","Audio and video","Photo and cameras","Gaming and consoles","Home appliances","Kitchen appliances","Tableware","Cleaning and laundry","Furniture","Home decor and interior","Bedding and textiles","Lighting and electrical","Repair and construction","Plumbing","Garden and outdoor","Women's clothing","Men's clothing","Kids' clothing","Shoes","Bags and accessories","Watches and jewelry","Cosmetics and care","Hygiene and health","Toys","Baby products","School and stationery","Books","Sports and fitness","Bicycles and travel","Car accessories","Auto parts","Pet supplies","Travel and luggage","Gifts and celebrations","Food and drinks","Tools"
+  ]
+};
 
+function renderCategories() {
+  const names = categoryTranslations[currentLang] || categories;
 
+  document.getElementById("categories").innerHTML =
+    names.map((name, i) =>
+      `<div class="category" onclick="filterCategory('${categories[i]}')">
+        <b>${icons[i]}</b>${name}
+      </div>`
+    ).join("");
+}
+
+renderCategories();
 let currentLang = localStorage.getItem("zmshop_lang") || "uz";
 
 const translations = {
@@ -181,7 +200,7 @@ if (clearLabel) clearLabel.textContent = t.clearCart;
 
   document.querySelector("main h2").textContent = t.categories;
   document.getElementById("products").textContent = t.popular;
-
+renderCategories();
   document.querySelector("footer p").textContent = t.footer;
   document.querySelectorAll("footer p")[1].textContent =
     "© 2026 ZMshop. " + t.rights;
