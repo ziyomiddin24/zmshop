@@ -132,6 +132,7 @@ products = data.map(p => ({
 }));
   console.log(products);
   renderProducts();
+  checkProductUrl();
 }
 
 let cart = [];
@@ -184,7 +185,14 @@ function checkProductUrl() {
   if (!id) return;
 
   const product = products.find(p => p.id === id);
-  if (product) openProduct(product.id);
+  if (!product) return;
+
+  alert(
+    product.name + "\n\n" +
+    "Narxi: " + product.price + "\n" +
+    "Tavsifi: " + (product.description || "Tavsif mavjud emas") + "\n" +
+    "Omborda: " + product.stock + " dona"
+  );
 }
 
 window.addEventListener("popstate", checkProductUrl);  
