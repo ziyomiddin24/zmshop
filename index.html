@@ -56,9 +56,22 @@ footer p{margin-top:10px;color:#ddd}
 </head>
 <body>
 <header>
- <div class="logo">ZM<span>shop</span></div>
- <input class="search" id="search" placeholder="Mahsulot qidirish..." oninput="searchProducts()">
- <button class="cart" onclick="showCart()">🛒 Savatcha (<span id="count">0</span>)</button>
+  <div class="logo">ZM<span>shop</span></div>
+
+  <div class="languages">
+    <button onclick="setLanguage('uz')">🇺🇿 UZ</button>
+    <button onclick="setLanguage('ru')">🇷🇺 RU</button>
+    <button onclick="setLanguage('en')">🇬🇧 EN</button>
+  </div>
+
+  <input class="search" id="search"
+    placeholder="Mahsulot qidirish..."
+    oninput="searchProducts()">
+
+  <button class="cart" onclick="showCart()">
+    🛒 <span id="cartLabel">Savatcha</span>
+    (<span id="count">0</span>)
+  </button>
 </header>
 
 <section class="hero">
@@ -89,7 +102,66 @@ const icons=["📱","💻","🖥️","🎧","📷","🎮","🧊","🍳","🍽️
 document.getElementById("categories").innerHTML=categories.map((c,i)=>`<div class="category" onclick="filterCategory('${c}')"><b>${icons[i]}</b>${c}</div>`).join("");
 
 
+let currentLang = localStorage.getItem("zmshop_lang") || "uz";
 
+const translations = {
+  uz: {
+    search: "Mahsulot qidirish...",
+    cart: "Savatcha",
+    heroTitle: "ZMshop — xarid qilish oson!",
+    heroText: "O‘zingizga kerakli barcha mahsulotlar bir joyda.",
+    start: "Xaridni boshlash",
+    categories: "Kategoriyalar",
+    popular: "Ommabop mahsulotlar",
+    footer: "Onlayn xaridlar uchun qulay manzil.",
+    rights: "Barcha huquqlar himoyalangan."
+  },
+  ru: {
+    search: "Поиск товаров...",
+    cart: "Корзина",
+    heroTitle: "ZMshop — покупать легко!",
+    heroText: "Все необходимые товары в одном месте.",
+    start: "Начать покупки",
+    categories: "Категории",
+    popular: "Популярные товары",
+    footer: "Удобное место для онлайн-покупок.",
+    rights: "Все права защищены."
+  },
+  en: {
+    search: "Search products...",
+    cart: "Cart",
+    heroTitle: "ZMshop — shopping made easy!",
+    heroText: "All the products you need in one place.",
+    start: "Start shopping",
+    categories: "Categories",
+    popular: "Popular products",
+    footer: "A convenient place for online shopping.",
+    rights: "All rights reserved."
+  }
+};
+
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem("zmshop_lang", lang);
+
+  const t = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.getElementById("search").placeholder = t.search;
+  document.getElementById("cartLabel").textContent = t.cart;
+
+  document.querySelector(".hero h1").textContent = t.heroTitle;
+  document.querySelector(".hero p").textContent = t.heroText;
+  document.querySelector(".hero button").textContent = t.start;
+
+  document.querySelector("main h2").textContent = t.categories;
+  document.getElementById("products").textContent = t.popular;
+
+  document.querySelector("footer p").textContent = t.footer;
+  document.querySelectorAll("footer p")[1].textContent =
+    "© 2026 ZMshop. " + t.rights;
+}
+  setLanguage(currentLang);
 let products = [];
 
 async function loadProducts() {
