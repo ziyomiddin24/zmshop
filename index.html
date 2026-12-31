@@ -114,7 +114,14 @@ const translations = {
     categories: "Kategoriyalar",
     popular: "Ommabop mahsulotlar",
     footer: "Onlayn xaridlar uchun qulay manzil.",
-    rights: "Barcha huquqlar himoyalangan."
+    rights: "Barcha huquqlar himoyalangan.",
+    cartTitle: "Savatcha",
+clearCart: "Savatchani bo‘shatish",
+    emptyCart: "Savatchangiz bo‘sh",
+chooseProducts: "Yoqtirgan mahsulotlaringizni tanlang",
+totalPayment: "UMUMIY TO‘LOV",
+order: "Buyurtma berish",
+    notFound: "Mahsulot topilmadi."
   },
   ru: {
     search: "Поиск товаров...",
@@ -125,7 +132,14 @@ const translations = {
     categories: "Категории",
     popular: "Популярные товары",
     footer: "Удобное место для онлайн-покупок.",
-    rights: "Все права защищены."
+    rights: "Все права защищены.",
+    cartTitle: "Корзина",
+clearCart: "Очистить корзину",
+    emptyCart: "Ваша корзина пуста",
+chooseProducts: "Выберите понравившиеся товары",
+totalPayment: "ИТОГО К ОПЛАТЕ",
+order: "Оформить заказ",
+    notFound: "Товар не найден."
   },
   en: {
     search: "Search products...",
@@ -136,7 +150,14 @@ const translations = {
     categories: "Categories",
     popular: "Popular products",
     footer: "A convenient place for online shopping.",
-    rights: "All rights reserved."
+    rights: "All rights reserved.",
+    cartTitle: "Shopping cart",
+clearCart: "Clear cart",
+    emptyCart: "Your cart is empty",
+chooseProducts: "Choose your favorite products",
+totalPayment: "TOTAL PAYMENT",
+order: "Place order",
+    notFound: "Product not found."
   }
 };
 
@@ -149,7 +170,11 @@ function setLanguage(lang) {
   document.documentElement.lang = lang;
   document.getElementById("search").placeholder = t.search;
   document.getElementById("cartLabel").textContent = t.cart;
+const cartTitle = document.getElementById("cartTitle");
+if (cartTitle) cartTitle.textContent = t.cartTitle;
 
+const clearLabel = document.getElementById("clearCartLabel");
+if (clearLabel) clearLabel.textContent = t.clearCart;
   document.querySelector(".hero h1").textContent = t.heroTitle;
   document.querySelector(".hero p").textContent = t.heroText;
   document.querySelector(".hero button").textContent = t.start;
@@ -229,11 +254,11 @@ function renderProducts() {
         <h3>${p.name}</h3>
         <div class="price">${p.price}</div>
         <button onclick="event.stopPropagation();addCart('${p.name}')">
-          Savatchaga qo‘shish
+          ${currentLang === "ru" ? "В корзину" : currentLang === "en" ? "Add to cart" : "Savatchaga qo‘shish"}
         </button>
       </div>
     `).join("")
-    : "<p>Mahsulot topilmadi.</p>";
+    : `<p>${translations[currentLang].notFound}</p>`;
 }
 function openProduct(id) {
   const product = products.find(p => p.id === id);
@@ -336,7 +361,7 @@ function showCart() {
               <div style="font-size:11px;color:#9878bd;
                 letter-spacing:2px;font-weight:bold;">ZMshop PREMIUM</div>
               <h2 style="margin:5px 0 0;color:#29183e;font-size:22px;">
-                🛍️ Savatcha
+               🛍️ <span id="cartTitle">Savatcha</span>
               </h2>
             </div>
             <button onclick="closeCart()" style="
@@ -352,7 +377,7 @@ function showCart() {
             margin-top:12px;padding:12px;border:1px solid #f0dede;
             border-radius:13px;background:#fff8f8;color:#c34b4b;
             font-weight:600;cursor:pointer;">
-            Savatchani bo‘shatish
+          <span id="clearCartLabel">Savatchani bo‘shatish</span>
           </button>
         </div>
       </div>
@@ -373,8 +398,8 @@ function renderCart() {
     items.innerHTML = `
       <div style="text-align:center;padding:35px 10px;color:#888">
         <div style="font-size:42px">🛍️</div>
-        <h3>Savatchangiz bo‘sh</h3>
-        <p>Yoqtirgan mahsulotlaringizni tanlang</p>
+       <h3>${translations[currentLang].emptyCart}</h3>
+<p>${translations[currentLang].chooseProducts}</p>
       </div>`;
     totalBox.innerHTML = "";
     return;
@@ -410,14 +435,14 @@ function renderCart() {
 
 totalBox.innerHTML = `
   <div style="background:#f3edff;padding:17px;border-radius:15px;margin-top:15px">
-    <div style="color:#77648f;font-size:12px">UMUMIY TO‘LOV</div>
+   <div style="color:#77648f;font-size:12px">${translations[currentLang].totalPayment}</div>
     <strong style="font-size:22px;color:#5420a8">
       ${total.toLocaleString("uz-UZ")} so‘m
     </strong>
 
     <button onclick="checkout()"
       style="width:100%;padding:15px;margin-top:18px;background:#6b35b5;color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer">
-      Buyurtma berish
+     ${translations[currentLang].order}
     </button>
   </div>`;
 }
