@@ -18,7 +18,61 @@ header{background:#fff;padding:18px 5%;display:flex;align-items:center;justify-c
 .hero button{margin-top:22px;padding:13px 25px;border:0;border-radius:10px;background:white;color:#35145c;font-weight:bold}
 main{padding:10px 5% 50px}
 h2{font-size:24px;margin:25px 0 18px;color:#2b1740}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+  margin: 20px 0 30px;
+}
+
+.category {
+  min-height: 105px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: linear-gradient(145deg, #ffffff, #f7f1ff);
+  border: 1px solid #eee3ff;
+  border-radius: 18px;
+  color: #35145c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(75,35,120,.07);
+  transition: all .25s ease;
+}
+
+.category b {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  border-color: #b995e8;
+  box-shadow: 0 12px 25px rgba(75,35,120,.14);
+  background: linear-gradient(145deg, #ffffff, #eee2ff);
+}
+  @media (max-width: 480px) {
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .category {
+    min-height: 95px;
+    padding: 14px 8px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+
+  .category b {
+    font-size: 28px;
+  }
+}
 .category{background:white;padding:17px 12px;border-radius:13px;border:1px solid #eee;font-size:14px;cursor:pointer;transition:.2s}
 .category:hover{border-color:#7143a1;transform:translateY(-2px)}
 .category b{display:block;font-size:23px;margin-bottom:9px}
