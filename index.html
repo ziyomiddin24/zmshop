@@ -22,34 +22,20 @@ h2{font-size:24px;margin:25px 0 18px;color:#2b1740}
 .category{background:white;padding:17px 12px;border-radius:13px;border:1px solid #eee;font-size:14px;cursor:pointer;transition:.2s}
 .category:hover{border-color:#7143a1;transform:translateY(-2px)}
 .category b{display:block;font-size:23px;margin-bottom:9px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
-.product{background:white;border-radius:15px;padding:15px;border:1px solid #eee}
-.product .pic{
-  height:160px;
-  width:100%;
-  background:#f1edf6;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  box-sizing:border-box;
-  padding:10px;
-} 
-.pic img{
-  max-width:100%;
-  max-height:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  display:block;
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 17px;
 }
-.product h3{font-size:16px;margin:13px 0 8px}
-.price{font-size:18px;font-weight:bold;color:#4b2472}
-.product button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:9px;background:#35145c;color:white;font-weight:bold;cursor:pointer}
+
+ 
+
+
+
+
 footer{background:#24103f;color:white;padding:30px 5%;margin-top:30px}
 footer p{margin-top:10px;color:#ddd}
-@media(max-width:600px){.hero{padding:30px 22px}.hero h1{font-size:27px}header{padding:14px 4%}}
+
   .languages {
   display: flex !important;
   gap: 8px;
@@ -217,11 +203,26 @@ footer p{margin-top:10px;color:#ddd}
   border-color: #c9a9f0;
 }
 .product .pic {
-  height: 190px;
+  height: 210px;
   background: linear-gradient(145deg, #faf7ff, #f0e8ff);
   border-radius: 15px;
   margin-bottom: 14px;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+  transition: transform .3s ease;
+}
+
+.product:hover .pic img {
+  transform: scale(1.06);
 }
 .product h3 {
   color: #29183e;
@@ -229,24 +230,35 @@ footer p{margin-top:10px;color:#ddd}
   font-weight: 700;
   line-height: 1.4;
   margin: 10px 0;
-}
+  min-height: 45px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}}
 .product .price {
   color: #7135bd;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
-  margin: 12px 0;
+  margin: 14px 0;
+  letter-spacing: -.5px;
 }
 .product button {
   width: 100%;
-  padding: 12px;
+  padding: 14px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 13px;
   background: linear-gradient(135deg, #7135bd, #a45de0);
   color: white;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  transition: .2s;
+  transition: all .25s ease;
+  box-shadow: 0 5px 12px rgba(113,53,189,.18);
+}
+
+.product button:active {
+  transform: scale(.96);
 }
 .product button:hover {
   background: linear-gradient(135deg, #5420a8, #843dcc);
